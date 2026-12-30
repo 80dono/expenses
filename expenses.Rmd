@@ -189,7 +189,7 @@ grocery %>%
   group_by(year, month) %>% 
   ggplot(aes(x = month, y = cost)) +
   # Color by month or year to make grouping easier to pick out?
-  geom_col(fill = "blue") +
+  geom_col(fill = "blue") +  # Harsh! Need a different color
   geom_hline(yintercept = mean_monthly_cost,
              linetype = "dashed", linewidth = 1) +
   annotate("label", x = min(grocery$month) - days(14), y = mean_monthly_cost, 
@@ -749,7 +749,7 @@ total_costs <- full_join(total_cc, total_utils, by = "month") %>%
   drop_na() %>% 
   rename(cc = cost.x, utils = cost.y, ins = cost.x.x, groceries = cost.y.y) %>% 
   mutate(rent = if_else(month < as.Date("2026-03-01"), 2685, 3785.65), 
-         hoa = if_else(month > as.Date("2026-02-01"), 146.22, NA_real_),
+         hoa = if_else(month > as.Date("2026-12-01"), 149.17, if_else(month > as.Date("2026-02-01"), 146.22, NA_real_)),
          total = rowSums(across(c(cc, utils, rent, hoa, ins)), na.rm = TRUE)) # Don't include groceries since they are already part of cc
 total_costs_pivot <- total_costs %>% 
   pivot_longer(!month, names_to = "expense", values_to = "cost") %>% 
@@ -787,7 +787,7 @@ Not surprisingly, changes in credit card spending is the biggest driver of the o
 
 
 # Income
-There are various sources of income, ranging from paychecks to gifts to reimbursements (e.g. work travel, tax refund). Paychecks are recorded based on the net income after taxes, benefits, and other deductions. Complete data ranges back to approximately May 2025.
+There are various sources of income, ranging from paychecks to gifts to reimbursements (e.g. work travel, tax refund). This does not include income from credit card cash back (USAA). Paychecks are recorded based on the net income after taxes, benefits, and other deductions. Complete data ranges back to approximately May 2025.
 ```{r income-data, include=FALSE}
 income_sheet <- get_income_data(authenticated)
 income <- format_date(income_sheet) %>% 

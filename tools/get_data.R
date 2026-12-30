@@ -84,7 +84,7 @@ get_utility_data <- function(authenticated = FALSE) {
                                        by = "month"),
                        cost = 89.99,
                        utility = "Internet")) %>% 
-      mutate(cost = if_else(utility == "Internet" & date > as.Date("2025-12-01"), # ADD END DATE
+      mutate(cost = if_else(utility == "Internet" & date > as.Date("2025-12-01") & date < as.Date("2026-12-01"),
                             64.99, cost),
              real = TRUE)
     return(data)
